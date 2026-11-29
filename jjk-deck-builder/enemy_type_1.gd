@@ -196,6 +196,7 @@ func get_nodes_in_both_groups(group1: String, group2: String) -> Array:
 func die():
 	#put death animation and sounds here later
 	#deletes the enemy safely when the death function is triggered
+	card_manager.combat_finish()
 	queue_free()
 	get_tree().change_scene_to_file("res://win_screen.tscn") 
 	

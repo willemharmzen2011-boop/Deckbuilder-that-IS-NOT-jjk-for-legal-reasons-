@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b0k647pjgs1pp"]
+
+[ext_resource type="Texture2D" uid="uid://12enh7xyxk6q" path="res://Sprites/smiling-business-man-in-suit-thumbs-up-pose-on-transparent-background-png.png" id="1_a7wo6"]
+[ext_resource type="Script" uid="uid://dsrg0pdhbfgx5" path="res://parkour_player.gd" id="1_s2d55"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2d55"]
+radius = 51.0
+height = 186.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=949946365]
+scale = Vector2(1.3193965, 1.3193965)
+script = ExtResource("1_s2d55")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=259431666]
+position = Vector2(1.4901159e-08, -140.97356)
+rotation = 0.0008529947
+scale = Vector2(1.4417993, 0.16593488)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250479481]
+scale = Vector2(0.6707987, 0.5631844)
+shape = SubResource("CapsuleShape2D_s2d55")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2093616264]
+modulate = Color(0.08235294, 0.39607844, 1, 1)
+position = Vector2(1.9999999, -3.0000002)
+scale = Vector2(0.18694815, 0.28819856)
+texture = ExtResource("1_a7wo6")

@@ -63,7 +63,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 					#moves the effect into the correct place in the scene
 					charge_effect.global_position = player.global_position
 					#drops it into the scene now
-					get_tree().current_scene.add_child(charge_effect)
+					player.get_parent().add_child(charge_effect)
 					#deletes the card from the scene
 					queue_free()
 

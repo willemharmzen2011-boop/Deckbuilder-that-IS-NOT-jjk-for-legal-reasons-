@@ -2,10 +2,10 @@ extends Node
 #this is the players inventory dictionary
 var player_deck = {
 	"punch":15,
-	"block":12,
+	"block":10,
 	"cursed_strike":6,
-	"charge_up":4,
-	"drain_card":4
+	"charge_up":5,
+	"drain_card":2
 }
 
 var card_scenes= {

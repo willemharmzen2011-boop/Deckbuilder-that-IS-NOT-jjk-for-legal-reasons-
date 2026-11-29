@@ -74,7 +74,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 					#places the effect ontop of the enemy
 					hit_effect.global_position = enemy.global_position
 					#drop it in the main scene where the card is loaded
-					get_tree().current_scene.add_child(hit_effect)
+					enemy.get_parent().add_child(hit_effect)
 					queue_free()
 
 

@@ -51,7 +51,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 					
 					var block_effect = BLOCK_EFFECT_SCENE.instantiate()
 					block_effect.global_position = player.global_position
-					get_tree().current_scene.add_child(block_effect)
+					player.get_parent().add_child(block_effect)
 					queue_free()
 
 

@@ -67,7 +67,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 					#move it to the nenmy is so its in the right place
 					hit_effect.global_position = enemy.global_position - Vector2(200,0)
 					#drop it in the main scene where the card is loaded
-					get_tree().current_scene.add_child(hit_effect)
+					enemy.get_parent().add_child(hit_effect)
 
 
 

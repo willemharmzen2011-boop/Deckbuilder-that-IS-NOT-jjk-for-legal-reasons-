@@ -9,6 +9,7 @@
 [sub_resource type="Theme" id="Theme_26557"]
 
 [node name="CanvasGroup" type="CanvasGroup" unique_id=1701688728]
+position = Vector2(-8, -113)
 
 [node name="win_screen" type="Control" parent="." unique_id=1324478711]
 layout_mode = 3
@@ -73,9 +74,6 @@ offset_bottom = 44.0
 theme = SubResource("Theme_26557")
 theme_override_font_sizes/font_size = 62
 text = "you win"
-
-[node name="Camera2D" type="Camera2D" parent="win_screen" unique_id=1684009700]
-position = Vector2(581, 322)
 
 [connection signal="pressed" from="win_screen/continue" to="win_screen" method="_on_respawn_pressed"]
 [connection signal="pressed" from="win_screen/main_menu" to="win_screen" method="_on_main_menu_pressed"]

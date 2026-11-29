@@ -16,17 +16,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = 488.0
-offset_right = -1.0
-offset_bottom = 488.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fu7sn")
 metadata/_edit_horizontal_guides_ = [271.0]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=144329300]
-position = Vector2(577, 325)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=543013912]
 layout_mode = 1

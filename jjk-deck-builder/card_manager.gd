@@ -16,35 +16,38 @@ var current_hand: Array[Node] = []
 
 	# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	draw_pile_maker()
-	deal_hand(5)
-	
-	await get_tree().process_frame
-	#random card selector goes here to select five completely random cards from the deck
-	# get what group each card is in if its in the group cards then we
-	var cards = get_tree().get_nodes_in_group("cards")
-	#go through the list of cards giving the 5 cards concecutive numbers 
-	
-	for i in range(cards.size()):
-		var card = cards[i]
-		#card_placement_order = assigned card number (repeat for all 5 cards)
-		card.set("card_placement_order", i)
-	
-	is_setup_complete = true
-	 
-	
-	
+	pass
 
-			
-
-
-# 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
 	if is_setup_complete:
 		hand_layout_manager()
+
+func new_combat():
+	var scene = get_tree().current_scene
+	if scene and scene.is_in_group("main"):
+		print("cards spawning")
+		draw_pile_maker()
+		deal_hand(5)
+	
+		await get_tree().process_frame
+		#random card selector goes here to select five completely random cards from the deck
+		# get what group each card is in if its in the group cards then we
+	
+		#go through the list of cards giving the 5 cards concecutive numbers 
+	
+		for i in range(current_hand.size()):
+			var card = current_hand[i]
+			#card_placement_order = assigned card number (repeat for all 5 cards)
+			if is_instance_valid(card):
+				card.set("card_placement_order", i)
+	
+		is_setup_complete = true
+
+func combat_finish():
+	current_hand.clear()
 
 func new_turn_hand_clear():
 	#kill them left over cards
@@ -57,28 +60,22 @@ func new_turn_hand_clear():
 	#just wait a lil so godot puts the new crds in the terr
 	await get_tree().process_frame
 	
-	var cards = get_tree().get_nodes_in_group("cards")
-	for i in range(cards.size()):
-		var card = cards[i]
-		if card:
+	
+	for i in range(current_hand.size()):
+		var card = current_hand[i]
+		if is_instance_valid(card):
 			card.set("card_placement_order", i)
 	
 #lays out the cards in the correct places in here
 func hand_layout_manager():
-	#finds the cards in the tree
-	var cards = get_tree().get_nodes_in_group("cards")
-	#creates a loop to sort the cards until there is no more to sort
-	for card in cards:
-		#if the card isnt selected it will...
-		if not card.get("is_selected"):
-			#get its slot index as its car_placement_order variable
+	for i in range(current_hand.size()):
+		var card = current_hand[i]
+		if is_instance_valid(card) and not card.get("is_selected"):
 			var slot_index = card.get("card_placement_order")
-			# if slot index then comes back as null and slot index is less than slot_positons then...
 			if slot_index != null and slot_index < slot_positions.size():
-				# make one of them lerps to make a smooth movement from the point where it was dropped to the 
-				#target_pos ya know
 				var target_pos = slot_positions[slot_index]
 				card.global_position = card.global_position.lerp(target_pos, 0.2)
+				
 	
 
 	#ignore lol

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b36r8vb4rgul5"]
 
 [ext_resource type="Texture2D" uid="uid://c7eqrbrvd1gnw" path="res://Sprites/play_button.png" id="1_hdmo1"]
+[ext_resource type="Script" uid="uid://c24bxg7ppipg6" path="res://pause_menu.gd" id="1_p81d2"]
 [ext_resource type="Texture2D" uid="uid://mksj4f1410am" path="res://Sprites/respawn - Copy.png" id="2_05uyy"]
 [ext_resource type="Texture2D" uid="uid://b5kql3520jfqv" path="res://Sprites/settings.png" id="3_05uyy"]
 
@@ -8,14 +9,16 @@
 font_size = 100
 
 [node name="pause_menu" type="Control" unique_id=2038851916]
+z_index = 40
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 228.0
-offset_bottom = 228.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_p81d2")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1651854546]
 layout_mode = 0
@@ -68,5 +71,4 @@ offset_bottom = 2927.0
 scale = Vector2(0.045512058, 0.045577426)
 texture_normal = ExtResource("3_05uyy")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1571826536]
-position = Vector2(576, 327)
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

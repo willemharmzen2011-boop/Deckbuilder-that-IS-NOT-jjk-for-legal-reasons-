@@ -1,5 +1,5 @@
 extends Node2D
-
+const PAUSE_MENU = preload("res://pause_menu.tscn")
 @onready var block_indicator: Label = $ValueLabel
 var max_player_health = 70
 var player_health = 70 :
@@ -12,7 +12,7 @@ var energy_level = 5
 var max_energy_level = 5
 var max_special_energy_level = 3
 var special_energy_level = 3
-
+var pause_screen_open = false
 
 var block = 0 
 	
@@ -59,12 +59,18 @@ func take_damage(player_damage: int):
 		player_die()
 	  
 func player_die():
+	card_manager.combat_finish()
 	get_tree().change_scene_to_file("res://respawn_screen.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
-	#preload thepause menu
-	if Input.is_action_just_pressed("pause"):
-		var pause_screen = preload("res://pause_menu.tscn")
+	
+	
+	if Input.is_action_just_pressed("pause") and pause_screen_open == false:
+		var pause_instance = PAUSE_MENU.instantiate()
+		var ui_layer = get_tree().current_scene.get_node_or_null("UIContainer")
+		if ui_layer:
+			pause_screen_open = true
+			ui_layer.add_child(pause_instance)
 		
 		
 		 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyp2i2kbbw3lg"]
 
-[ext_resource type="Texture2D" uid="uid://bh3kbiem0y8fp" path="res://Sprites/Screenshot_2026-10-17_131758-removebg-preview.png" id="1_2ht8i"]
 [ext_resource type="Script" uid="uid://pwk1nyj7apku" path="res://enemy_type_1.gd" id="1_qf0cy"]
+[ext_resource type="Texture2D" uid="uid://drjdr18uniuuv" path="res://Sprites/gelatinas cube.png" id="2_qf0cy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ht8i"]
 radius = 76.0
@@ -40,10 +40,11 @@ corner_radius_bottom_left = 5
 script = ExtResource("1_qf0cy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1954464948]
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("1_2ht8i")
+scale = Vector2(0.11463116, 0.11463116)
+texture = ExtResource("2_qf0cy")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1737898440]
+scale = Vector2(2.3262298, 1.3090181)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1187005944]
 shape = SubResource("CapsuleShape2D_2ht8i")

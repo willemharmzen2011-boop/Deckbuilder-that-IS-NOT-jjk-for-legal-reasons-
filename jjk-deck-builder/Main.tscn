@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://cjafiortruu58"]
 
 [ext_resource type="PackedScene" uid="uid://dyp2i2kbbw3lg" path="res://enemy_type_1.tscn" id="1_cm0pq"]
+[ext_resource type="Script" uid="uid://udjqdilv20gg" path="res://main.gd" id="1_lgr22"]
 [ext_resource type="PackedScene" uid="uid://uncqggt3h0av" path="res://player.tscn" id="2_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://b5tveyamp44sb" path="res://images/background.jpg" id="2_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://ndbu5iltqth5" path="res://energy.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://bioq0b7coxnd5" path="res://turn_manager.tscn" id="5_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://cmlgxd80yr6wr" path="res://cursed_energy_bar.tscn" id="6_3dxm6"]
 
-[node name="Node2D" type="Node2D" unique_id=1179792890 groups=["main"]]
+[node name="Node2D" type="Node2D" unique_id=1179792890 groups=["combat", "main"]]
+script = ExtResource("1_lgr22")
 
 [node name="StaticBody2D" parent="." unique_id=564001202 instance=ExtResource("1_cm0pq")]
 position = Vector2(421.99997, -190.00002)
