@@ -68,9 +68,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause") and pause_screen_open == false:
 		var pause_instance = PAUSE_MENU.instantiate()
 		var ui_layer = get_tree().current_scene.get_node_or_null("UIContainer")
-		if ui_layer:
-			pause_screen_open = true
-			ui_layer.add_child(pause_instance)
+		
+		pause_screen_open = true
+		add_child(pause_instance)
 		
 		
 		 

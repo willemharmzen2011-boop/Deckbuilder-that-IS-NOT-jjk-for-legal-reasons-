@@ -66,5 +66,3 @@ theme_override_styles/background = SubResource("StyleBoxFlat_onrkg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_i3pqv")
 max_value = 200.0
 fill_mode = 1
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1300615312]

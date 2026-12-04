@@ -1,34 +1,98 @@
 [gd_scene format=3 uid="uid://6op2vlgkib7u"]
 
 [ext_resource type="PackedScene" uid="uid://b0k647pjgs1pp" path="res://parkour_player.tscn" id="1_wtcfe"]
-[ext_resource type="Texture2D" uid="uid://dwv8ofr4obrnr" path="res://Sprites/energy tag.png" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://dnvxsfa8y610h" path="res://Sprites/finish turn.png" id="2_0e48y"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(148, 624)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtcfe"]
+size = Vector2(495, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(21, 225)
 
 [node name="Node2D" type="Node2D" unique_id=1967911738]
-scale = Vector2(-21.277, 1)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=338427044]
+[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1552183653]
+position = Vector2(-667, -347)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=686845360]
-shape = SubResource("RectangleShape2D_y32ns")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=237703535]
+position = Vector2(-48, -133)
+shape = SubResource("RectangleShape2D_0e48y")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=2129752452]
-position = Vector2(8.843912, -36.898956)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1836278930]
-shape = SubResource("RectangleShape2D_y32ns")
-
-[node name="CharacterBody2D" parent="." unique_id=949946365 instance=ExtResource("1_wtcfe")]
-position = Vector2(1.785966, -124)
-scale = Vector2(0.08104655, 1.063138)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1806150014]
-position = Vector2(-0.046999104, 2)
-scale = Vector2(-0.009630668, -0.012722733)
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D6" unique_id=1826188016]
+position = Vector2(-51, -87.99999)
+scale = Vector2(-0.047497112, 0.5164639)
 texture = ExtResource("2_0e48y")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2095468924]
-position = Vector2(8.224844, -35)
-scale = Vector2(-0.009630668, -0.012722733)
+[node name="CharacterBody2D" parent="." unique_id=949946365 instance=ExtResource("1_wtcfe")]
+position = Vector2(1, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1194799966]
+position = Vector2(3.9999998, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1626247783]
+position = Vector2(-3.9999998, -2)
+shape = SubResource("RectangleShape2D_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1934139137]
+scale = Vector2(0.14994068, -0.020428952)
+texture = ExtResource("2_0e48y")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=458065566]
+position = Vector2(486, -189)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1792502918]
+position = Vector2(-3.9999998, -2)
+shape = SubResource("RectangleShape2D_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1109794698]
+scale = Vector2(0.14994068, -0.020428952)
+texture = ExtResource("2_0e48y")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1970766383]
+position = Vector2(-483, -189)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1724170071]
+position = Vector2(-3.9999998, -2)
+shape = SubResource("RectangleShape2D_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D5" unique_id=1510534326]
+scale = Vector2(0.14994068, -0.020428952)
+texture = ExtResource("2_0e48y")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1134270408]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1017047504]
+position = Vector2(-249.5, -85.5)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1120898663]
+position = Vector2(-249, -70)
+scale = Vector2(0.015322694, 0.17338109)
+texture = ExtResource("2_0e48y")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=511200597]
+position = Vector2(476, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=783033410]
+position = Vector2(-249.5, -88.5)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=735925644]
+position = Vector2(-249, -87)
+scale = Vector2(0.015322694, 0.17338109)
+texture = ExtResource("2_0e48y")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D3" unique_id=801701391]
+position = Vector2(476, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3/StaticBody2D3" unique_id=1272372377]
+position = Vector2(-249.5, -88.5)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3/StaticBody2D3" unique_id=1863284826]
+position = Vector2(-249, -87)
+scale = Vector2(0.015322694, 0.17338109)
 texture = ExtResource("2_0e48y")

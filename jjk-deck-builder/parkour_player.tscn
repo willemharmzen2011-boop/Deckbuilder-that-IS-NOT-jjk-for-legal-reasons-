@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0k647pjgs1pp"]
 
 [ext_resource type="Texture2D" uid="uid://12enh7xyxk6q" path="res://Sprites/smiling-business-man-in-suit-thumbs-up-pose-on-transparent-background-png.png" id="1_a7wo6"]
-[ext_resource type="Script" uid="uid://dsrg0pdhbfgx5" path="res://parkour_player.gd" id="1_s2d55"]
+[ext_resource type="Script" uid="uid://dvdhcyn84rhkq" path="res://parkour_player.gd" id="1_s2d55"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2d55"]
 radius = 51.0
@@ -12,16 +12,55 @@ scale = Vector2(1.3193965, 1.3193965)
 script = ExtResource("1_s2d55")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=259431666]
-position = Vector2(1.4901159e-08, -140.97356)
+position = Vector2(0.7579223, -166.7429)
 rotation = 0.0008529947
-scale = Vector2(1.4417993, 0.16593488)
+scale = Vector2(21.46533, 1.5158725)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250479481]
+[node name="PlayerCollider" type="CollisionShape2D" parent="." unique_id=250479481]
+unique_name_in_owner = true
+position = Vector2(0.75791657, -50.022858)
 scale = Vector2(0.6707987, 0.5631844)
 shape = SubResource("CapsuleShape2D_s2d55")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2093616264]
 modulate = Color(0.08235294, 0.39607844, 1, 1)
-position = Vector2(1.9999999, -3.0000002)
+position = Vector2(2.7579165, -53.022854)
 scale = Vector2(0.18694815, 0.28819856)
 texture = ExtResource("1_a7wo6")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1607356772]
+unique_name_in_owner = true
+position = Vector2(0.7579165, -50.022858)
+
+[node name="LedgeSpaceRayCast" type="RayCast2D" parent="." unique_id=1382054505]
+unique_name_in_owner = true
+position = Vector2(-46.99118, 0)
+target_position = Vector2(1, -115.962)
+
+[node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1355082217]
+unique_name_in_owner = true
+position = Vector2(0, -100.803665)
+target_position = Vector2(50.022873, 34.106506)
+
+[node name="WallSlideRayCast" type="RayCast2D" parent="." unique_id=1282580439]
+unique_name_in_owner = true
+position = Vector2(0, -71.2447)
+target_position = Vector2(54.570404, 0)
+
+[node name="FloatCooldown" type="Timer" parent="." unique_id=191473248]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=662515988]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.2
+one_shot = true
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=880357545]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
