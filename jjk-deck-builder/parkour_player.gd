@@ -172,14 +172,17 @@ func switch_state(to_state: STATE) -> void:
 		STATE.LOOK_DOWN:
 			animated_sprite.play("look_down_transition")
 			
+			
 		STATE.SLASH:
 			animated_sprite.play("slash")
-			
+			hit_area.monitoring = true
 		STATE.SLASH_UP:
 			animated_sprite.play("up_slash")
+			hit_up_area.monitoring = true
 		
 		STATE.SLASH_DOWN:
 			animated_sprite.play("down_slash")
+			hit_down_area.monitoring = true
 			
 
 func process_state(delta:float) ->void:
@@ -214,6 +217,13 @@ func process_state(delta:float) ->void:
 			
 			elif Input.is_action_pressed("look_down"):
 				switch_state(STATE.LOOK_DOWN)
+			elif Input.is_action_just_pressed("hit"):
+				if Input.is_action_pressed("look_up"):
+					switch_state(STATE.SLASH_UP)
+				elif Input.is_action_pressed("look_down"):
+					switch_state(STATE.LOOK_DOWN)
+				else:
+					switch_state(STATE.SLASH)
 		
 		STATE.FLOOR:
 			if is_sprinting:
@@ -243,6 +253,15 @@ func process_state(delta:float) ->void:
 				
 			elif is_sprinting and is_input_against_facing():
 				switch_state(STATE.TURNING)
+			
+			elif Input.is_action_just_pressed("hit"):
+				if Input.is_action_pressed("look_up"):
+					switch_state(STATE.SLASH_UP)
+				elif Input.is_action_pressed("look_down"):
+					switch_state(STATE.SLASH_DOWN)
+				else:
+					switch_state(STATE.SLASH)
+			
 		
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
@@ -267,7 +286,13 @@ func process_state(delta:float) ->void:
 			
 			elif Input.is_action_just_pressed("sprint") and can_dash:
 				switch_state(STATE.DASH)
-		
+			elif Input.is_action_pressed("hit"):
+				if Input.is_action_pressed("look_up"):
+					switch_state(STATE.SLASH_UP)
+				elif Input.is_action_pressed("look_down"):
+					switch_state(STATE.SLASH_DOWN)
+				else: 
+					switch_state(STATE.SLASH)
 		STATE.FLOAT:
 			velocity.y = move_toward(velocity.y, WING_FLOAT_VELOCITY, WING_FLOAT_GRAVITY * delta)
 			handle_movement(0, WALK_VELOCITY, WING_FLOAT_ACCELERATION * delta)
@@ -285,7 +310,14 @@ func process_state(delta:float) ->void:
 			
 			elif Input.is_action_just_pressed("sprint") and can_dash:
 				switch_state(STATE.DASH)
-		
+			
+			elif Input.is_action_just_pressed("hit"):
+				if Input.is_action_pressed("look_up"):
+					switch_state(STATE.SLASH_UP)
+				elif Input.is_action_pressed("look_down"):
+					switch_state(STATE.SLASH_DOWN)
+				else:
+					switch_state(STATE.SLASH)
 		
 		STATE.LEDGE_CLIMB:
 			is_sprinting = Input.is_action_pressed("sprint")
@@ -382,6 +414,7 @@ func process_state(delta:float) ->void:
 				switch_state(STATE.JUMP)
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
+				
 			
 			
 				
@@ -400,31 +433,28 @@ func process_state(delta:float) ->void:
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
 				
-		STATE.SLASH, STATE.SLASH_UP, STATE.SLASH_DOWN :
-			if Input.is_action_just_pressed("hit"):
-				hit_area.monitoring = true
-				if not animated_sprite.is_playing():
-					hit_area.monitoring = false
-					if is_on_floor():
-						switch_state(STATE.FLOOR)
-					else:
-						switch_state(STATE.FALL)
-			elif Input.is_action_just_pressed("hit") and Input.is_action_pressed("look_up"):
-				hit_up_area.monitoring = true
-				if not animated_sprite.is_playing():
-					hit_up_area.monitoring = false
-					if is_on_floor():
-						switch_state(STATE.FLOOR)
-					else:
-						switch_state(STATE.FALL)
-			elif Input.is_action_just_pressed("hit") and Input.is_action_pressed("look_down"):
-				hit_down_area.monitoring = true
-				if not animated_sprite.is_playing():
-					hit_down_area.monitoring = false
-					if is_on_floor():
-						switch_state(STATE.FLOOR)
-					else:
-						switch_state(STATE.FALL)
+		STATE.SLASH:
+			if not animated_sprite.is_playing():
+				hit_area.monitoring = false
+				if is_on_floor():
+					switch_state(STATE.FLOOR)
+				else:
+					switch_state(STATE.FALL)
+		STATE.SLASH_UP:
+			if not animated_sprite.is_playing():
+				hit_up_area.monitoring = false
+				if is_on_floor():
+					switch_state(STATE.FLOOR)
+				else:
+					switch_state(STATE.FALL)
+		
+		STATE.SLASH_DOWN:
+			if not animated_sprite.is_playing():
+				hit_down_area.monitoring = false
+				if is_on_floor():
+					switch_state(STATE.FLOOR)
+				else:
+					switch_state(STATE.FALL)
 
 func handle_movement(input_direction: = 0, horizontal_velocity = WALK_VELOCITY, step = WALK_VELOCITY) -> void:
 	if input_direction == 0:
