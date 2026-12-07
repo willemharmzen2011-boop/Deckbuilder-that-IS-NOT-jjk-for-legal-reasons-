@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6op2vlgkib7u"]
 
-[ext_resource type="PackedScene" uid="uid://b0k647pjgs1pp" path="res://parkour_player.tscn" id="1_wtcfe"]
-[ext_resource type="Texture2D" uid="uid://dnvxsfa8y610h" path="res://Sprites/finish turn.png" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://dnvxsfa8y610h" path="res://Sprites/finish turn.png" id="1_u387n"]
+[ext_resource type="PackedScene" uid="uid://b0k647pjgs1pp" path="res://parkour_player.tscn" id="2_y4t5g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(148, 624)
@@ -24,9 +24,9 @@ shape = SubResource("RectangleShape2D_0e48y")
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D6" unique_id=1826188016]
 position = Vector2(-51, -87.99999)
 scale = Vector2(-0.047497112, 0.5164639)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
-[node name="CharacterBody2D" parent="." unique_id=949946365 instance=ExtResource("1_wtcfe")]
+[node name="CharacterBody2D" parent="." unique_id=949946365 instance=ExtResource("2_y4t5g")]
 position = Vector2(1, 0)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1194799966]
@@ -38,7 +38,7 @@ shape = SubResource("RectangleShape2D_wtcfe")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1934139137]
 scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=458065566]
 position = Vector2(486, -189)
@@ -49,7 +49,7 @@ shape = SubResource("RectangleShape2D_wtcfe")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1109794698]
 scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1970766383]
 position = Vector2(-483, -189)
@@ -60,7 +60,7 @@ shape = SubResource("RectangleShape2D_wtcfe")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D5" unique_id=1510534326]
 scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1134270408]
 
@@ -71,7 +71,7 @@ shape = SubResource("RectangleShape2D_epypp")
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1120898663]
 position = Vector2(-249, -70)
 scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=511200597]
 position = Vector2(476, 3)
@@ -83,7 +83,7 @@ shape = SubResource("RectangleShape2D_epypp")
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=735925644]
 position = Vector2(-249, -87)
 scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D3" unique_id=801701391]
 position = Vector2(476, 3)
@@ -95,4 +95,4 @@ shape = SubResource("RectangleShape2D_epypp")
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3/StaticBody2D3" unique_id=1863284826]
 position = Vector2(-249, -87)
 scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("2_0e48y")
+texture = ExtResource("1_u387n")

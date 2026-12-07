@@ -7,6 +7,18 @@
 radius = 51.0
 height = 186.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qrfur"]
+radius = 28.05227
+height = 133.3722
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_op63i"]
+radius = 28.801046
+height = 103.07743
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3uu7m"]
+radius = 32.59066
+height = 136.42603
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=949946365]
 scale = Vector2(1.3193965, 1.3193965)
 script = ExtResource("1_s2d55")
@@ -34,8 +46,8 @@ position = Vector2(0.7579165, -50.022858)
 
 [node name="LedgeSpaceRayCast" type="RayCast2D" parent="." unique_id=1382054505]
 unique_name_in_owner = true
-position = Vector2(-46.99118, 0)
-target_position = Vector2(1, -115.962)
+position = Vector2(-46.23326, 0)
+target_position = Vector2(0, -115.96211)
 
 [node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1355082217]
 unique_name_in_owner = true
@@ -64,3 +76,29 @@ unique_name_in_owner = true
 process_callback = 0
 wait_time = 0.1
 one_shot = true
+
+[node name="HitArea" type="Area2D" parent="." unique_id=455055978]
+unique_name_in_owner = true
+position = Vector2(0, -50.022873)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=386353908]
+position = Vector2(35.622345, -1.5158463)
+rotation = 1.5525826
+shape = SubResource("CapsuleShape2D_qrfur")
+
+[node name="HitDownArea" type="Area2D" parent="." unique_id=920399645]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitDownArea" unique_id=783699858]
+shape = SubResource("CapsuleShape2D_op63i")
+
+[node name="HitUpArea" type="Area2D" parent="." unique_id=782489970]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitUpArea" unique_id=1837827309]
+position = Vector2(0, -85.64522)
+shape = SubResource("CapsuleShape2D_3uu7m")
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
+[connection signal="body_entered" from="HitDownArea" to="." method="_on_hit_down_area_body_entered"]
+[connection signal="body_entered" from="HitUpArea" to="." method="_on_hit_up_area_body_entered"]

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://40r8kjmbjblf"]
+
+[ext_resource type="Script" uid="uid://cdy7gsikuv15u" path="res://enemy.gd" id="1_7k104"]
+
+[node name="enemy" type="Node2D" unique_id=1090426795]
+script = ExtResource("1_7k104")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=392679448]

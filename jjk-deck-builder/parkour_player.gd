@@ -12,6 +12,13 @@ enum STATE {
 	WALL_CLIMB,
 	DASH,
 	TURNING,
+	LOOK_UP,
+	LOOK_DOWN,
+	SLASH,
+	SLASH_UP,
+	SLASH_DOWN,
+	
+	
 }
 
 
@@ -35,6 +42,10 @@ const DASH_LENGTH := 80.0
 const DASH_VELOCITY := 800.0
 const SPRINT_VELOCITY := 400.0
 const SPRINT_ACCELERATION := 1800.0
+const BASE_PLAYER_DAMAGE := 30.0
+const BASE_MAX_PLAYER_HEALTH := 100
+
+
 
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
@@ -44,6 +55,10 @@ const SPRINT_ACCELERATION := 1800.0
 @onready var ledge_space_ray_cast: RayCast2D = %LedgeSpaceRayCast
 @onready var wall_slide_ray_cast: RayCast2D = %WallSlideRayCast
 @onready var dash_cooldown: Timer = %DashCooldown
+@onready var hit_area: Area2D = %HitArea
+@onready var hit_down_area: Area2D = %HitDownArea
+@onready var hit_up_area: Area2D = %HitUpArea
+
 
 var active_state := STATE.FALL
 var double_jump_avalable := false
@@ -51,7 +66,9 @@ var facing_direction := 1.0
 var saved_position := Vector2.ZERO
 var can_dash := false
 var dash_jump_buffer := false
-var is_sprinting = false
+var is_sprinting := false
+var current_health := 100
+var current_player_damage = BASE_PLAYER_DAMAGE
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -66,11 +83,11 @@ func _physics_process(delta: float) -> void:
 func switch_state(to_state: STATE) -> void:
 	var previous_state := active_state
 	active_state = to_state
-	# where i put the stuff that needs to happend when the state is switched
+	# where i put the stuff that needs to happend when the state is switched to
 	match active_state:
 		STATE.FALL:
 			if previous_state != STATE.DOUBLE_JUMP:
-				#animated_sprite.play("fall")
+				animated_sprite.play("fall")
 				pass
 			if previous_state == STATE.FLOOR:
 				coyote_timer.start()
@@ -80,12 +97,12 @@ func switch_state(to_state: STATE) -> void:
 			can_dash = true
 		
 		STATE.JUMP:
-			#animated_sprite.play("jump")
+			animated_sprite.play("jump")
 			velocity.y = JUMP_VELOCITY
 			coyote_timer.stop()
 			
 		STATE.DOUBLE_JUMP:
-			#animated_sprite.play("double_jump")
+			animated_sprite.play("double_jump")
 			velocity.y = DOUBLE_JUMP_VELOCITY
 			double_jump_avalable = false
 			is_sprinting = false
@@ -148,9 +165,25 @@ func switch_state(to_state: STATE) -> void:
 		
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
-
+		
+		STATE.LOOK_UP:
+			animated_sprite.play("look_up_transition")
+			
+		STATE.LOOK_DOWN:
+			animated_sprite.play("look_down_transition")
+			
+		STATE.SLASH:
+			animated_sprite.play("slash")
+			
+		STATE.SLASH_UP:
+			animated_sprite.play("up_slash")
+		
+		STATE.SLASH_DOWN:
+			animated_sprite.play("down_slash")
+			
 
 func process_state(delta:float) ->void:
+	
 	match active_state:
 		STATE.FALL:
 			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
@@ -175,22 +208,30 @@ func process_state(delta:float) ->void:
 				switch_state(STATE.WALL_SLIDE)
 			elif Input.is_action_pressed("sprint") and can_dash:
 				switch_state(STATE.DASH)
-				
-				
+			
+			elif Input.is_action_pressed("look_up"):
+				switch_state(STATE.LOOK_UP)
+			
+			elif Input.is_action_pressed("look_down"):
+				switch_state(STATE.LOOK_DOWN)
 		
 		STATE.FLOOR:
 			if is_sprinting:
-				#animated_sprite.play("sprint")
+				animated_sprite.play("sprint")
 				handle_sprint(delta)
 			else:
-				
 				if Input.get_axis("move_left", "move_right"):
-					#animated_sprite.play("walk")
-					pass
+					animated_sprite.play("walk")
+					handle_movement()
+				elif Input.is_action_pressed("look_up"):
+					switch_state(STATE.LOOK_UP)
+				elif Input.is_action_pressed("look_down"):
+					switch_state(STATE.LOOK_DOWN)
 				else:
-					#animated_sprite.play("idle")
-					pass
-				handle_movement()
+					animated_sprite.play("idle")
+					handle_movement()
+				
+				
 				
 			if not is_on_floor():
 				switch_state(STATE.FALL)
@@ -325,6 +366,65 @@ func process_state(delta:float) ->void:
 				animated_sprite.play("double_jump")
 				is_sprinting = false
 				switch_state(STATE.JUMP)
+				
+		STATE.LOOK_UP:
+			animated_sprite.play("look_up")
+			velocity.x = move_toward(velocity.x, 0, WALK_VELOCITY * delta) # Stop moving while looking
+			
+			if not is_on_floor():
+				switch_state(STATE.FALL)
+			elif not Input.is_action_pressed("look_up"):
+				if is_on_floor():
+					switch_state(STATE.FLOOR)
+				else:
+					switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("jump"):
+				switch_state(STATE.JUMP)
+			elif Input.is_action_just_pressed("sprint"):
+				switch_state(STATE.DASH)
+			
+			
+				
+		STATE.LOOK_DOWN:
+			animated_sprite.play("look_down")
+			velocity.x = move_toward(velocity.x, 0, WALK_VELOCITY * delta)
+			if not is_on_floor():
+				switch_state(STATE.FALL)
+			elif not Input.is_action_pressed("look_down"):
+				if is_on_floor():
+					switch_state(STATE.FLOOR)
+				else:
+					switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("jump"):
+				switch_state(STATE.JUMP)
+			elif Input.is_action_just_pressed("sprint"):
+				switch_state(STATE.DASH)
+				
+		STATE.SLASH, STATE.SLASH_UP, STATE.SLASH_DOWN :
+			if Input.is_action_just_pressed("hit"):
+				hit_area.monitoring = true
+				if not animated_sprite.is_playing():
+					hit_area.monitoring = false
+					if is_on_floor():
+						switch_state(STATE.FLOOR)
+					else:
+						switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("hit") and Input.is_action_pressed("look_up"):
+				hit_up_area.monitoring = true
+				if not animated_sprite.is_playing():
+					hit_up_area.monitoring = false
+					if is_on_floor():
+						switch_state(STATE.FLOOR)
+					else:
+						switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("hit") and Input.is_action_pressed("look_down"):
+				hit_down_area.monitoring = true
+				if not animated_sprite.is_playing():
+					hit_down_area.monitoring = false
+					if is_on_floor():
+						switch_state(STATE.FLOOR)
+					else:
+						switch_state(STATE.FALL)
 
 func handle_movement(input_direction: = 0, horizontal_velocity = WALK_VELOCITY, step = WALK_VELOCITY) -> void:
 	if input_direction == 0:
@@ -377,6 +477,22 @@ func ledge_climb_offset() -> Vector2:
 
 func can_wall_slide() -> bool:
 	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
-
-
 	
+
+
+func _on_hit_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		if body.has_method("enemy_take_damage"):
+			body.enemy_take_damage(current_player_damage, self)
+
+
+func _on_hit_down_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		if body.has_method("enemy_take_damage"):
+			body.enemy_take_damage(current_player_damage, self)
+
+
+func _on_hit_up_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		if body.has_method("enemy_take_damage"):
+			body.enemy_take_damage(current_player_damage, self)
