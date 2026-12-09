@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://40r8kjmbjblf"]
 
 [ext_resource type="Script" uid="uid://cdy7gsikuv15u" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://drjdr18uniuuv" path="res://Sprites/gelatinas cube.png" id="2_4gyqm"]
 
-[node name="enemy" type="Node2D" unique_id=1090426795]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(63, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+radius = 84.0238
+
+[node name="enemy" type="CharacterBody2D" unique_id=392679448 groups=["enemy"]]
 script = ExtResource("1_7k104")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=392679448]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733748907]
+position = Vector2(4.5, -2)
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1195281671]
+scale = Vector2(0.02064276, 0.02064276)
+texture = ExtResource("2_4gyqm")
+
+[node name="AgroArea2D" type="Area2D" parent="." unique_id=1150190569]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AgroArea2D" unique_id=207640360]
+shape = SubResource("CircleShape2D_4gyqm")

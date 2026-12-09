@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dnvxsfa8y610h" path="res://Sprites/finish turn.png" id="1_u387n"]
 [ext_resource type="PackedScene" uid="uid://b0k647pjgs1pp" path="res://parkour_player.tscn" id="2_y4t5g"]
+[ext_resource type="PackedScene" uid="uid://40r8kjmbjblf" path="res://enemy.tscn" id="3_y4t5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u387n"]
+size = Vector2(2218.9277, 1557.2632)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
 size = Vector2(148, 624)
@@ -13,6 +17,19 @@ size = Vector2(495, 20)
 size = Vector2(21, 225)
 
 [node name="Node2D" type="Node2D" unique_id=1967911738]
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="." unique_id=1336340947]
+position = Vector2(2034, 48)
+rotation = 1.5707964
+scale = Vector2(0.015322694, 1.4950902)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=333610417]
+position = Vector2(-0.00390625, 109.585144)
+scale = Vector2(0.9999996, 1)
+shape = SubResource("RectangleShape2D_u387n")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D7" unique_id=521039667]
+texture = ExtResource("1_u387n")
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1552183653]
 position = Vector2(-667, -347)
@@ -96,3 +113,7 @@ shape = SubResource("RectangleShape2D_epypp")
 position = Vector2(-249, -87)
 scale = Vector2(0.015322694, 0.17338109)
 texture = ExtResource("1_u387n")
+
+[node name="enemy" parent="." unique_id=1090426795 instance=ExtResource("3_y4t5g")]
+position = Vector2(984.00006, -39)
+scale = Vector2(3.4893346, 3.4893346)
