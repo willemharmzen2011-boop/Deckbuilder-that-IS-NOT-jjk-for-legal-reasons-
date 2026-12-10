@@ -17,10 +17,15 @@ position = Vector2(4.5, -2)
 shape = SubResource("RectangleShape2D_4gyqm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1195281671]
-scale = Vector2(0.02064276, 0.02064276)
+position = Vector2(8.999999, 2.9802322e-08)
+scale = Vector2(0.020765822, 0.020765822)
 texture = ExtResource("2_4gyqm")
+flip_h = true
 
 [node name="AgroArea2D" type="Area2D" parent="." unique_id=1150190569]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AgroArea2D" unique_id=207640360]
 shape = SubResource("CircleShape2D_4gyqm")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1060613052]
+unique_name_in_owner = true

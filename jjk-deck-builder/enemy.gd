@@ -8,9 +8,13 @@ enum STATE {
 	
 	
 }
+@onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
+
 
 const ENEMY_MOVEMENT_VELOCITY := 250.0
 const BASE_ENEMY_DAMAGE := 20.0
+const FALL_VELOCITY := 800.0
+const FALL_GRAVITY := 1400.0
 
 var enemy_health = 100
 var active_state := STATE.FALL
@@ -26,23 +30,55 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
-	process_state()
+	process_state(delta)
 	move_and_slide()
 
 
-#this state lets the game switch to other states and you can define what each state does upon switching almost like a _ready function
 func switch_state(to_state: STATE) -> void:
-	
-	#creates a variable that defines the previous state when
 	var previous_state := active_state
 	active_state = to_state
-	
-	# where i put the stuff that needs to happen when the state is switched to
-	match active_state:
-		
-		STATE.FLOOR:
-			if is_on_floor():
-				velocity.x = ENEMY_MOVEMENT_VELOCITY * facing_direction
 
-func process_state():
-	pass
+	match active_state:
+		STATE.FALL:
+			animated_sprite.play("fall")
+
+		STATE.FLOOR:
+			# Play walk/idle animation if you have one, e.g. animated_sprite.play("walk")
+			velocity.x = ENEMY_MOVEMENT_VELOCITY * facing_direction
+
+		STATE.TURNING:
+			set_facing_direction(-facing_direction)
+			if is_on_floor():
+				switch_state(STATE.FLOOR)
+			else:
+				switch_state(STATE.FALL)
+
+
+func process_state(delta: float) -> void:
+	match active_state:
+		STATE.FALL:
+			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
+			if is_on_floor():
+				velocity.y = 0.0
+				switch_state(STATE.FLOOR)
+
+		STATE.FLOOR:
+			if not is_on_floor():
+				switch_state(STATE.FALL)
+				return
+
+			if is_on_wall():
+				switch_state(STATE.TURNING)
+				return
+
+			velocity.x = ENEMY_MOVEMENT_VELOCITY * facing_direction
+
+func set_facing_direction(direction: float) -> void:
+	if direction != 0.0:
+		facing_direction = signf(direction)
+		animated_sprite.flip_h = facing_direction < 0.0
+	
+	
+	
+	
+	

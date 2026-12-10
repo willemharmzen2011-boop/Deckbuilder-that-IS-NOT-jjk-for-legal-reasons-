@@ -1,119 +1,287 @@
-[gd_scene format=3 uid="uid://6op2vlgkib7u"]
+[gd_scene format=4 uid="uid://6op2vlgkib7u"]
 
-[ext_resource type="Texture2D" uid="uid://dnvxsfa8y610h" path="res://Sprites/finish turn.png" id="1_u387n"]
 [ext_resource type="PackedScene" uid="uid://b0k647pjgs1pp" path="res://parkour_player.tscn" id="2_y4t5g"]
+[ext_resource type="Texture2D" uid="uid://c3e1o4gvr31b2" path="res://Sprites/map tiles v1.png" id="3_4lnlt"]
 [ext_resource type="PackedScene" uid="uid://40r8kjmbjblf" path="res://enemy.tscn" id="3_y4t5g"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u387n"]
-size = Vector2(2218.9277, 1557.2632)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y4t5g"]
+texture = ExtResource("3_4lnlt")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+0:12/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+6:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+10:12/0 = 0
+11:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+15:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+14:13/0 = 0
+15:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+4:14/0 = 0
+5:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+14:14/0 = 0
+15:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+5:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+13:15/0 = 0
+14:15/0 = 0
+15:15/0 = 0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
-size = Vector2(148, 624)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtcfe"]
-size = Vector2(495, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
-size = Vector2(21, 225)
+[sub_resource type="TileSet" id="TileSet_1r7na"]
+sources/3 = SubResource("TileSetAtlasSource_y4t5g")
 
 [node name="Node2D" type="Node2D" unique_id=1967911738]
 
-[node name="StaticBody2D7" type="StaticBody2D" parent="." unique_id=1336340947]
-position = Vector2(2034, 48)
-rotation = 1.5707964
-scale = Vector2(0.015322694, 1.4950902)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=333610417]
-position = Vector2(-0.00390625, 109.585144)
-scale = Vector2(0.9999996, 1)
-shape = SubResource("RectangleShape2D_u387n")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D7" unique_id=521039667]
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1552183653]
-position = Vector2(-667, -347)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=237703535]
-position = Vector2(-48, -133)
-shape = SubResource("RectangleShape2D_0e48y")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D6" unique_id=1826188016]
-position = Vector2(-51, -87.99999)
-scale = Vector2(-0.047497112, 0.5164639)
-texture = ExtResource("1_u387n")
-
 [node name="CharacterBody2D" parent="." unique_id=949946365 instance=ExtResource("2_y4t5g")]
-position = Vector2(1, 0)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1194799966]
-position = Vector2(3.9999998, 24)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1626247783]
-position = Vector2(-3.9999998, -2)
-shape = SubResource("RectangleShape2D_wtcfe")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1934139137]
-scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=458065566]
-position = Vector2(486, -189)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1792502918]
-position = Vector2(-3.9999998, -2)
-shape = SubResource("RectangleShape2D_wtcfe")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1109794698]
-scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1970766383]
-position = Vector2(-483, -189)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1724170071]
-position = Vector2(-3.9999998, -2)
-shape = SubResource("RectangleShape2D_wtcfe")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D5" unique_id=1510534326]
-scale = Vector2(0.14994068, -0.020428952)
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1134270408]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1017047504]
-position = Vector2(-249.5, -85.5)
-shape = SubResource("RectangleShape2D_epypp")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1120898663]
-position = Vector2(-249, -70)
-scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=511200597]
-position = Vector2(476, 3)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=783033410]
-position = Vector2(-249.5, -88.5)
-shape = SubResource("RectangleShape2D_epypp")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=735925644]
-position = Vector2(-249, -87)
-scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("1_u387n")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D3" unique_id=801701391]
-position = Vector2(476, 3)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3/StaticBody2D3" unique_id=1272372377]
-position = Vector2(-249.5, -88.5)
-shape = SubResource("RectangleShape2D_epypp")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3/StaticBody2D3" unique_id=1863284826]
-position = Vector2(-249, -87)
-scale = Vector2(0.015322694, 0.17338109)
-texture = ExtResource("1_u387n")
+position = Vector2(1, -120)
 
 [node name="enemy" parent="." unique_id=1090426795 instance=ExtResource("3_y4t5g")]
 position = Vector2(984.00006, -39)
 scale = Vector2(3.4893346, 3.4893346)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=899925591]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="StaticBody2D" unique_id=450922383]
+tile_map_data = PackedByteArray("AAD5/wMAAwABAAAAABABAAMAAwAAAAAAAAAJAAMAAwAAAAAAAAARAAMAAwABAAAAAAARAAsAAwABAAEAAAARABMAAwABAAEAAAAYABUAAwAAAAAAAAAgABUAAwAAAAAAAAAoABUAAwAAAAAAAAAwABUAAwAAAAAAAAAwAA4AAwABAAEAABAwAAYAAwABAAEAABAwAP//AwABAAEAABA4AAQAAwAAAAAAAABAAAQAAwAAAAAAAABIAAQAAwAAAAAAAABQAAQAAwAAAAAAAABYAAQAAwAAAAAAAABgAAQAAwAAAAAAAABoAAQAAwAAAAAAAABwAAQAAwAAAAAAAAB4AAQAAwAAAAAAAACAAAQAAwAAAAAAAACIAAQAAwAAAAAAAACQAAQAAwAAAAAAAACYAAQAAwAAAAAAAACgAAQAAwAAAAAAAACoAAQAAwAAAAAAAACwAAQAAwAAAAAAAAC0AP7/AwABAAAAABC8AP7/AwAAAAAAAADDAPf/AwABAAEAABDDAO//AwABAAEAABDDAOf/AwABAAEAABDDAN//AwABAAEAABC8ANj/AwABAAEAAEC0ANj/AwABAAEAAECsANj/AwABAAEAAECkANj/AwABAAEAAECcANj/AwABAAEAAECUANj/AwABAAEAAECMANj/AwABAAEAAECEANj/AwABAAEAAEB8ANj/AwABAAEAAEB0ANj/AwABAAEAAEBsANj/AwABAAEAAEBkANj/AwABAAEAAEBcANj/AwABAAEAAEBUANj/AwABAAEAAEA=")
+tile_set = SubResource("TileSet_1r7na")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=619169388]
+build_mode = 1
+polygon = PackedVector2Array(-623, -532, -623, 113, -151, 113, -151, 1, 305, 1, 305, 293, 743, 293, 743, -79, 842, -79, 842, 21, 2020, 21, 2851, 21, 2851, -70, 3071, -70, 3071, -633, 1311, -633, -560, -631)
