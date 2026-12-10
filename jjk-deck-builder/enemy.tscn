@@ -10,6 +10,8 @@ size = Vector2(63, 36)
 radius = 84.0238
 
 [node name="enemy" type="CharacterBody2D" unique_id=392679448 groups=["enemy"]]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_7k104")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733748907]

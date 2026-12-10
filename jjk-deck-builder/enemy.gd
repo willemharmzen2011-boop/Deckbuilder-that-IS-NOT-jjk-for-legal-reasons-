@@ -33,6 +33,8 @@ func _physics_process(delta: float) -> void:
 	process_state(delta)
 	move_and_slide()
 
+func enemy_take_damage(player):
+	enemy_health -= player.current_player_damage
 
 func switch_state(to_state: STATE) -> void:
 	var previous_state := active_state

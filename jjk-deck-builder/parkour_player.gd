@@ -40,11 +40,11 @@ const WALL_CLIMB_VELOCITY := -400.0
 const WALL_CLIMB_LENGTH := 90.0
 const DASH_LENGTH := 80.0
 const DASH_VELOCITY := 800.0
-const SPRINT_VELOCITY := 400.0
+const SPRINT_VELOCITY := 500.0
 const SPRINT_ACCELERATION := 1800.0
 const BASE_PLAYER_DAMAGE := 30.0
-const BASE_MAX_PLAYER_HEALTH := 100
-const DOWN_HIT_BOUNCE_VELOCITY := -700
+const BASE_MAX_PLAYER_HEALTH := 100.0
+const DOWN_HIT_BOUNCE_VELOCITY := -400.0
 
 
 @onready var player_collider: CollisionShape2D = %PlayerCollider
@@ -613,13 +613,13 @@ func can_wall_slide() -> bool:
 func _on_hit_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(current_player_damage, self)
+			body.enemy_take_damage(self)
 
 
 func _on_hit_down_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(current_player_damage, self)
+			body.enemy_take_damage(self)
 			if active_state == STATE.SLASH_DOWN:
 				velocity.y = DOWN_HIT_BOUNCE_VELOCITY
 				double_jump_avalable = true
@@ -630,5 +630,5 @@ func _on_hit_down_area_body_entered(body: Node2D) -> void:
 func _on_hit_up_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(current_player_damage, self)
+			body.enemy_take_damage(self)
 			
