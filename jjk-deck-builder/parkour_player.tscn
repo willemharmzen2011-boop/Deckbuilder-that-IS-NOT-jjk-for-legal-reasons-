@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0k647pjgs1pp"]
 
-[ext_resource type="Texture2D" uid="uid://12enh7xyxk6q" path="res://Sprites/smiling-business-man-in-suit-thumbs-up-pose-on-transparent-background-png.png" id="1_a7wo6"]
 [ext_resource type="Script" uid="uid://dvdhcyn84rhkq" path="res://parkour_player.gd" id="1_s2d55"]
+[ext_resource type="Texture2D" uid="uid://bnqkyldot01dy" path="res://Sprites/lil arxes - Copy.png" id="2_s2d55"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2d55"]
 radius = 51.0
@@ -35,10 +35,9 @@ scale = Vector2(0.6707987, 0.5631844)
 shape = SubResource("CapsuleShape2D_s2d55")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2093616264]
-modulate = Color(0.08235294, 0.39607844, 1, 1)
-position = Vector2(2.7579165, -53.022854)
-scale = Vector2(0.18694815, 0.28819856)
-texture = ExtResource("1_a7wo6")
+position = Vector2(0.7579223, -51.53872)
+scale = Vector2(0.28906894, 0.27222422)
+texture = ExtResource("2_s2d55")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1607356772]
 unique_name_in_owner = true
@@ -80,8 +79,9 @@ one_shot = true
 [node name="HitArea" type="Area2D" parent="." unique_id=455055978]
 unique_name_in_owner = true
 position = Vector2(0, -50.022873)
-collision_layer = 3
-collision_mask = 3
+collision_layer = 2
+collision_mask = 2
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=386353908]
 position = Vector2(35.622345, -1.5158463)
@@ -92,6 +92,7 @@ shape = SubResource("CapsuleShape2D_qrfur")
 unique_name_in_owner = true
 collision_layer = 3
 collision_mask = 3
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitDownArea" unique_id=783699858]
 shape = SubResource("CapsuleShape2D_op63i")
@@ -100,9 +101,10 @@ shape = SubResource("CapsuleShape2D_op63i")
 unique_name_in_owner = true
 collision_layer = 3
 collision_mask = 3
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitUpArea" unique_id=1837827309]
-position = Vector2(0, -85.64522)
+position = Vector2(0.7579223, -87.91898)
 shape = SubResource("CapsuleShape2D_3uu7m")
 
 [connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

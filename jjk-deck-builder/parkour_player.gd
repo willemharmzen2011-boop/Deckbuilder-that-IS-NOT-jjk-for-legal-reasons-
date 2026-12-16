@@ -382,7 +382,7 @@ func process_state(delta:float) ->void:
 			elif Input.is_action_just_pressed("sprint") and can_dash:
 				switch_state(STATE.DASH)
 			#otherwise if we press the hit button then we:
-			elif Input.is_action_pressed("hit"):
+			elif Input.is_action_just_pressed("hit"):
 				#a check if look up (w) is pressed then switch to the slash up state
 				if Input.is_action_pressed("look_up"):
 					switch_state(STATE.SLASH_UP)
@@ -532,7 +532,8 @@ func process_state(delta:float) ->void:
 				switch_state(STATE.JUMP)
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
-				
+			elif Input.is_action_just_pressed("hit"):
+				switch_state(STATE.SLASH)
 		STATE.SLASH:
 			if not animated_sprite.is_playing():
 				hit_area.monitoring = false
@@ -611,24 +612,32 @@ func can_wall_slide() -> bool:
 
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(self)
-
+	if active_state != STATE.SLASH:
+		return
+	hit_area.monitoring = false
+	var enemy := body
+	if enemy.has_method("enemy_take_damage"):
+		enemy.enemy_take_damage(self)
 
 func _on_hit_down_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(self)
-			if active_state == STATE.SLASH_DOWN:
-				velocity.y = DOWN_HIT_BOUNCE_VELOCITY
-				double_jump_avalable = true
-				can_dash = true
+	if active_state != STATE.SLASH_DOWN:
+		return
+	hit_down_area.monitoring = false
+	var enemy := body
+	if enemy.has_method("enemy_take_damage"):
+		enemy.enemy_take_damage(self)
+		if active_state == STATE.SLASH_DOWN:
+			can_dash = true
+			double_jump_avalable = true
+			switch_state(STATE.DOUBLE_JUMP)
 
 
 
 func _on_hit_up_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-		if body.has_method("enemy_take_damage"):
-			body.enemy_take_damage(self)
+	if active_state != STATE.SLASH_UP:
+		return
+	hit_up_area.monitoring = false
+	var enemy := body
+	if enemy.has_method("enemy_take_damage"):
+		enemy.enemy_take_damage(self)
 			

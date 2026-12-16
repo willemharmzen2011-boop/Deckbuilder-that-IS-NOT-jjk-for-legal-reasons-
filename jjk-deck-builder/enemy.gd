@@ -34,7 +34,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func enemy_take_damage(player):
-	enemy_health -= player.current_player_damage
+	current_health -= player.current_player_damage
+	if current_health <= 0:
+		die()
+	
 
 func switch_state(to_state: STATE) -> void:
 	var previous_state := active_state
@@ -80,7 +83,11 @@ func set_facing_direction(direction: float) -> void:
 		facing_direction = signf(direction)
 		animated_sprite.flip_h = facing_direction < 0.0
 	
-	
-	
+
+func die():
+	if current_health < 0:
+		animated_sprite.play("death")
+		#await animated_sprite.animation_finished
+		queue_free()
 	
 	
