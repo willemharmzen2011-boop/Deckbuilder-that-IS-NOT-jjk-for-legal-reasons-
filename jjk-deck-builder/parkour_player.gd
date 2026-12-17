@@ -44,11 +44,12 @@ const SPRINT_VELOCITY := 500.0
 const SPRINT_ACCELERATION := 1800.0
 const BASE_PLAYER_DAMAGE := 30.0
 const BASE_MAX_PLAYER_HEALTH := 100.0
-const DOWN_HIT_BOUNCE_VELOCITY := -400.0
-
+const DOWN_HIT_BOUNCE_VELOCITY := -40.0
+const HIT_AREA_X := 75.0
 
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
+@onready var sprite_2d: Sprite2D = %Sprite2D
 @onready var coyote_timer: Timer = %CoyoteTimer
 @onready var float_cooldown: Timer = %FloatCooldown
 @onready var ledge_climb_ray_cast: RayCast2D = %LedgeClimbRayCast
@@ -59,7 +60,7 @@ const DOWN_HIT_BOUNCE_VELOCITY := -400.0
 @onready var hit_down_area: Area2D = %HitDownArea
 @onready var hit_up_area: Area2D = %HitUpArea
 
-
+var target_enemy: Node2D = null
 var active_state := STATE.FALL
 var double_jump_avalable := false
 var facing_direction := 1.0
@@ -69,6 +70,9 @@ var dash_jump_buffer := false
 var is_sprinting := false
 var current_health := 100
 var current_player_damage = BASE_PLAYER_DAMAGE
+var hit_down_avalable = false
+var hit_up_avalable = false
+var hit_avalable
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -533,30 +537,37 @@ func process_state(delta:float) ->void:
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
 			elif Input.is_action_just_pressed("hit"):
-				switch_state(STATE.SLASH)
+				switch_state(STATE.SLASH_DOWN)
 		STATE.SLASH:
-			if not animated_sprite.is_playing():
-				hit_area.monitoring = false
+			#if not animated_sprite.is_playing():
+				
+				if hit_avalable == true:
+					hit()
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
 				else:
 					switch_state(STATE.FALL)
+		
 		STATE.SLASH_UP:
-			if not animated_sprite.is_playing():
-				hit_up_area.monitoring = false
+			#if not animated_sprite.is_playing():
+				
+				if hit_up_avalable == true:
+					hit()
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
 				else:
 					switch_state(STATE.FALL)
 		
 		STATE.SLASH_DOWN:
-			if not animated_sprite.is_playing():
-				hit_down_area.monitoring = false
+			#if not animated_sprite.is_playing():
+				
+				if hit_down_avalable == true:
+					hit()
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
 				else:
 					switch_state(STATE.FALL)
-
+				
 func handle_movement(input_direction: = 0, horizontal_velocity = WALK_VELOCITY, step = WALK_VELOCITY) -> void:
 	if input_direction == 0:
 		input_direction = signf(Input.get_axis("move_left", "move_right"))
@@ -567,11 +578,15 @@ func handle_sprint(delta: float) -> void:
 	handle_movement(facing_direction, SPRINT_VELOCITY, SPRINT_ACCELERATION * delta)
 	is_sprinting= Input.is_action_pressed("sprint") and not is_on_wall()
 	
-	
+	# flips the player to the player when its called
 func set_facing_direction(direction: float ) -> void: 
+	#checks if the player has a direction
 	if direction:
+		#if so 
+		sprite_2d.flip_h = direction < 0
 		animated_sprite.flip_h = direction < 0
 		facing_direction = direction
+		
 		ledge_climb_ray_cast.position.x = direction * absf(ledge_climb_ray_cast.position.x)
 		ledge_climb_ray_cast.target_position.x = direction * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
@@ -579,6 +594,14 @@ func set_facing_direction(direction: float ) -> void:
 		wall_slide_ray_cast.position.x = direction * absf(wall_slide_ray_cast.position.x)
 		wall_slide_ray_cast.target_position.x = direction * absf(wall_slide_ray_cast.target_position.x)
 		wall_slide_ray_cast.force_raycast_update()
+		
+		ledge_space_ray_cast.position.x = -direction * absf(ledge_space_ray_cast.position.x)
+		ledge_space_ray_cast.target_position.x = -direction * absf(ledge_space_ray_cast.target_position.x)
+		ledge_space_ray_cast.force_raycast_update()
+		
+		hit_area.position.x = direction * HIT_AREA_X
+	
+	
 
 func is_input_toward_facing() -> bool:
 	return signf(Input.get_axis("move_left", "move_right")) == facing_direction
@@ -593,7 +616,6 @@ func is_ledge() -> bool:
 
 
 func is_space() -> bool:
-	ledge_space_ray_cast.global_position = ledge_climb_ray_cast.get_collision_point()
 	ledge_space_ray_cast.force_raycast_update()
 	return not ledge_space_ray_cast.is_colliding()
 	
@@ -612,32 +634,56 @@ func can_wall_slide() -> bool:
 
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if active_state != STATE.SLASH:
-		return
-	hit_area.monitoring = false
-	var enemy := body
-	if enemy.has_method("enemy_take_damage"):
-		enemy.enemy_take_damage(self)
+	if body.is_in_group("enemy"):
+		hit_avalable = true
+		target_enemy = body
+
+
+func _on_hit_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		hit_avalable = false
+		if target_enemy == body:
+			target_enemy = null
+
 
 func _on_hit_down_area_body_entered(body: Node2D) -> void:
-	if active_state != STATE.SLASH_DOWN:
-		return
-	hit_down_area.monitoring = false
-	var enemy := body
-	if enemy.has_method("enemy_take_damage"):
-		enemy.enemy_take_damage(self)
-		if active_state == STATE.SLASH_DOWN:
-			can_dash = true
-			double_jump_avalable = true
-			switch_state(STATE.DOUBLE_JUMP)
+	if body.is_in_group("enemy"):
+		hit_down_avalable = true
+		target_enemy = body
+
+
+
+
+func _on_hit_down_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		hit_down_avalable = false
+		if target_enemy == body:
+			target_enemy = null
 
 
 
 func _on_hit_up_area_body_entered(body: Node2D) -> void:
-	if active_state != STATE.SLASH_UP:
-		return
-	hit_up_area.monitoring = false
-	var enemy := body
-	if enemy.has_method("enemy_take_damage"):
-		enemy.enemy_take_damage(self)
-			
+	if body.is_in_group("enemy"):
+		hit_up_avalable = true
+		target_enemy = body
+	
+
+
+func _on_hit_up_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		hit_up_avalable = false
+		if target_enemy == body:
+			target_enemy = null
+
+
+func hit(enemy = null) -> void:
+	var victim = enemy if enemy != null else target_enemy
+	if victim != null and is_instance_valid(victim) and victim.has_method("enemy_take_damage"):
+		victim.enemy_take_damage(self)
+		if target_enemy == victim:
+			target_enemy = null
+		if active_state == STATE.SLASH_DOWN:
+			can_dash = true
+			double_jump_avalable = true
+			switch_state(STATE.DOUBLE_JUMP)
+	
