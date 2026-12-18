@@ -1,4 +1,5 @@
 extends CharacterBody2D
+#my state list :3
 enum STATE {
 	FALL,
 	FLOOR,
@@ -21,7 +22,7 @@ enum STATE {
 	
 }
 
-
+#all my constants
 const FALL_GRAVITY := 1400.0
 const FALL_VELOCITY := 700.0
 const WALK_VELOCITY := 300.0
@@ -47,6 +48,7 @@ const BASE_MAX_PLAYER_HEALTH := 100.0
 const DOWN_HIT_BOUNCE_VELOCITY := -40.0
 const HIT_AREA_X := 75.0
 
+#my player component tags
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
 @onready var sprite_2d: Sprite2D = %Sprite2D
@@ -60,6 +62,7 @@ const HIT_AREA_X := 75.0
 @onready var hit_down_area: Area2D = %HitDownArea
 @onready var hit_up_area: Area2D = %HitUpArea
 
+#var list
 var target_enemy: Node2D = null
 var active_state := STATE.FALL
 var double_jump_avalable := false
@@ -308,7 +311,7 @@ func process_state(delta:float) ->void:
 				else:
 					switch_state(STATE.SLASH)
 		
-		#if your in the floor state the player must do this
+		#if your in the floor state the player must do this it also handles its transitions
 		STATE.FLOOR:
 			#if the player is sprinting play sprint and handle the sprint
 			if is_sprinting:
@@ -356,7 +359,7 @@ func process_state(delta:float) ->void:
 				else:
 					switch_state(STATE.SLASH)
 			
-		#The area that handles all of the jumping
+		#The area that handles all of the jumping and its transitions
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP, STATE.WALL_JUMP:
 			#im 90% sure that this just gets the player to jump with a good feel of momentum
 			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
@@ -396,184 +399,265 @@ func process_state(delta:float) ->void:
 				#c if nothing else is done just switch to normal slash
 				else: 
 					switch_state(STATE.SLASH)
+		#the thing that handles floating and its tranitions
 		STATE.FLOAT:
+			#when this state is active set the fall speed to the float values to make the player fall slower
 			velocity.y = move_toward(velocity.y, WING_FLOAT_VELOCITY, WING_FLOAT_GRAVITY * delta)
+			#and i beleive this is what makes they floaty turn
 			handle_movement(0, WALK_VELOCITY, WING_FLOAT_ACCELERATION * delta)
-			
+			# if the players on the floor then switch to the floor state
 			if is_on_floor():
 				switch_state(STATE.FLOOR)
+			#otherwise if the jump button is released you need to start the float cooldown and then start falling by switching to STATE.FLOOR
 			elif Input.is_action_just_released("jump"):
 				float_cooldown.start()
 				switch_state(STATE.FALL)
+			#if while your floating your facing the wall and there is space then climb by switching to STATE.LEDGE_CLIMB
 			elif is_input_toward_facing() and is_ledge() and is_space():
 				switch_state(STATE.LEDGE_CLIMB)
-			
+			# or if your facing the wall and you can wall slide, wall slide by switching the state to STATE.WALL_SLIDE
 			elif is_input_toward_facing() and can_wall_slide():
 				switch_state(STATE.WALL_SLIDE)
-			
+			# but if sprint is pressed and you can dash, dash by switching the state to STATE.DASH
 			elif Input.is_action_just_pressed("sprint") and can_dash:
 				switch_state(STATE.DASH)
-			
+			#otherwise you can check for the hit button but if
 			elif Input.is_action_just_pressed("hit"):
+				#A look_up is also pressed down hit up by switching the state to STATE.SLASH_UP
 				if Input.is_action_pressed("look_up"):
 					switch_state(STATE.SLASH_UP)
+				#B look_down is also pressed down  hit down by switching the state to STATE.SLASH_DOWN
 				elif Input.is_action_pressed("look_down"):
 					switch_state(STATE.SLASH_DOWN)
+				#C nothing else is pressed so just do a normal slash by switching to STATE.SLASH
 				else:
 					switch_state(STATE.SLASH)
-		
+		#this handles the logic for the mantle thingy and its transitions
 		STATE.LEDGE_CLIMB:
+			
 			is_sprinting = Input.is_action_pressed("sprint")
+			
+			#if the animation isnt playing start to play the idle animation and then you set the offset tothe ledge climb offset
 			if not animated_sprite.is_playing():
 				animated_sprite.play("idle")
 				var offset := ledge_climb_offset()
+			#then times the offset of the players x coords times the direction he faces to move him in the correct direction
+			#and then add the position and the offset together to actually move it
 				offset.x *= facing_direction
 				position += offset
+				#then switch to the floor state by switching to STATE.FLOOR
 				switch_state(STATE.FLOOR)
+			#if jump is pressed while climbing get the frame the animation is on and push the player away from that ledge
+			#based on the number of frames that came before they pressed the jump button and then switch to the jump state
 			elif Input.is_action_just_pressed("jump"):
 				var progress := inverse_lerp(0, animated_sprite.sprite_frames.get_frame_count("ledge_climb"), animated_sprite.frame)
 				var offset := ledge_climb_offset()
 				offset.x *= facing_direction * progress
 				position += offset
 				switch_state(STATE.LEDGE_JUMP)
-			
+		
+		#this state handles the wall sliding ability in game and its transitions
 		STATE.WALL_SLIDE:
+			#set the y velocity to move towards the max sliding velocity overtime and them handle
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_VELOCITY, WALL_SLIDE_GRAVITY * delta)
 			handle_movement()
+			#if hes on the floor switch to the floor state  which is STATE.FLOOR
 			if is_on_floor():
 				switch_state(STATE.FLOOR)
-			
+			#but if  he is at a ledge and he has space then he should ledge climb by changing hgis state to STATE.FLOOR 
 			elif is_ledge() and is_space():
 				switch_state(STATE.LEDGE_CLIMB)
-			
+			#or if the player cant wall slide then switch to STATE.FALL
 			elif not can_wall_slide():
 				switch_state(STATE.FALL)
-			
+			# otherwise if jump is pressed during the wall slide start the wall jump by switching to STATE.WALL_JUMP
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.WALL_JUMP)
-				
+				#or you can check if the sprint button was pressed and on top of that if the player is dashing towards the wall 
+				#start the wall climb by switching to STATE.WALL_CLIMB
 			elif Input.is_action_just_pressed("sprint"):
 				if is_input_toward_facing():
 					switch_state(STATE.WALL_CLIMB)
+				#but if only sprint was pressed turn the player around by timesign the facing direction by a negative number turning it around
+				#then switch to STATE.DASH
 				else:
 					set_facing_direction(-facing_direction)
 					switch_state(STATE.DASH)
 					
 				
-				
+		#state that handles the wall climbing and its transitions 
 		STATE.WALL_CLIMB:
+			#creates a value for tracking the players distance from their previous jump point distance which works by
+			#taking the players save position from earlier and minusing it from your y position  and if the players
+			
 			var distance := absf(position.y - saved_position.y)
+			# if the distance is further than the wall_climb_length ooooooooooor  you are on the ceiling then set the y velocity to 0 
+			#so the player stops moving up aand switch to the wall slide state by changing the state to STATE.WALL_SLIDE
 			if distance >= WALL_CLIMB_LENGTH or is_on_ceiling():
 				velocity.y = 0
 				switch_state(STATE.WALL_SLIDE)
+			#or if theres a ledge do a ledge jump by switching to STATE.LEDGE_JUMP
 			elif is_ledge():
 				switch_state(STATE.LEDGE_JUMP)
 			
+			#this state is in control of the dash and its transitions
 		STATE.DASH:
+			#is_sprinting is true when sprint is pressed down
 			is_sprinting = Input.is_action_pressed("sprint")
+			# after dash starts it starts the cooldown
 			dash_cooldown.start()
+			#if the player is on the floor start the coyote timer so that you have a little window of time to jump after you
+			#leave the ground
 			if is_on_floor():
 				coyote_timer.start()
+			#if jump was just pressed the dash buffer is set to true 
 			if Input.is_action_just_pressed("jump"):
 				dash_jump_buffer = true 
+			#creates a value for tracking the players distance from their previous point distance which works by
+			#taking the players save position from earlier and minusing it from your x position  and if the players
 			var distance := absf(position.x - saved_position.x)
+			#if the distance is further than the DASH_LENGTH  oorrrr yousa are on da roof
 			if distance >= DASH_LENGTH or signf(get_last_motion().x) != facing_direction:
+				#A check if the dash bumper is true and the player time left is greater than 0 then yousa can changea da state to STATE.JUMP to jump
 				if dash_jump_buffer and coyote_timer.time_left > 0:
 					switch_state(STATE.JUMP)
+				#B check if hes on the floor and if thats true the switch to the floor by switching to STATE.FLOOR 
 				elif is_on_floor():
 					switch_state(STATE.FLOOR)
+				#C if nothing else is pressed start falling by switching to STATE.FALL
 				else: 
 					switch_state(STATE.FALL)
+			#check if theres a ledge and if there is space and if that is so then start a ledge climb by switching to STATE.LEDGE_CLIMB
 			elif is_ledge() and is_space():
 				switch_state(STATE.LEDGE_CLIMB)
+			#check if the player can wall slide if if you can... guess what... WALL SLIDE!!!!!!!!!!!!!!!!!!! 
+			#by switching to STATE.WALL_SLIDE
 			elif can_wall_slide():
 				switch_state(STATE.WALL_SLIDE)
+		
+		#this handles turning and its transitions
 		STATE.TURNING:
+			#grab  the sign of the players x velocity and if its the same as facing direction 
+			#and its input is facing against the facing direction
 			if signf(velocity.x) == facing_direction and is_input_against_facing():
 				set_facing_direction(-facing_direction)
+			#... im ngl if you dont understand  this future me your autism got  a lot worse :) 
 			handle_sprint(delta)
-			
+			#if hes not on the floor then fall by switching to STATE.FALL
 			if not is_on_floor():
 				switch_state(STATE.FALL)
+			#but if he isn't sprinting or the players x velocity times the positive/ negative value assosiated with the direction you face
+			# is greater than sprint velocity switch to the floor by switching to STATE.FLOOR
 			elif not is_sprinting or velocity.x * facing_direction >= SPRINT_VELOCITY:
 				switch_state(STATE.FLOOR)
+			#or if jump was pressed play the double jump animation and set is_sprinting to false and jump by switching to STATE.JUMP
 			elif Input.is_action_just_pressed("jump"):
 				animated_sprite.play("double_jump")
 				is_sprinting = false
 				switch_state(STATE.JUMP)
-				
+			
+			#this handles breaking your neck from looking up too long... and its transitions
 		STATE.LOOK_UP:
+			#play the looking up animation
 			animated_sprite.play("look_up")
 			# Stop moving while looking
 			velocity.x = move_toward(velocity.x, 0, WALK_VELOCITY * delta)
-			
+			# if ye aint tooching de flooor ye will stert to faall bye switching to STATE.FALL
 			if not is_on_floor():
 				switch_state(STATE.FALL)
+			#but if look_up is pressed:
 			elif not Input.is_action_pressed("look_up"):
+				#A if he is on the floor you can switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
+				# but if nothing else happens just fall by switching to STATE.FALL
 				else:
 					switch_state(STATE.FALL)
+			#if jump button is pressed then we jump by jumping by switching to STATE.JUMP
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.JUMP)
+			#if the sprint button do spri- wait no its a dash and we adahs by switching to STATE.DASH
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
 				
 			
 			
-				
+		#this handles your neck being broken and unable to look up... and its tranitions
 		STATE.LOOK_DOWN:
+			#play the look down animation
 			animated_sprite.play("look_down")
+			# Stop moving while looking
 			velocity.x = move_toward(velocity.x, 0, WALK_VELOCITY * delta)
+			#if hes not on the floor while looking down fall by switching to STATE.FALL
 			if not is_on_floor():
 				switch_state(STATE.FALL)
+			# if look down is pressed down then:
 			elif not Input.is_action_pressed("look_down"):
+				#A check if the player is on the floor then switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
+				#B if nothing else happens just fall by switching to STATE.FLOOR
 				else:
 					switch_state(STATE.FALL)
+			# if jump is pressed  then jump by switching to STATE.JUMP
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.JUMP)
+			#or if sprint had been pressed dash by switching to STATE.DASH
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
+			#but if hit is pressed then swap to STATE.SLASH_DOWN to hit 
 			elif Input.is_action_just_pressed("hit"):
 				switch_state(STATE.SLASH_DOWN)
+		
+		#this handles slashing and its transition
 		STATE.SLASH:
 			#if not animated_sprite.is_playing():
-				
+				#if hit is avalable then you can hit
 				if hit_avalable == true:
 					hit()
+				#but if he is on the floor then switch to floor
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
+				#or if nothing else in input just fall
 				else:
 					switch_state(STATE.FALL)
 		
+		# this handles the up slashing and its transitions
 		STATE.SLASH_UP:
 			#if not animated_sprite.is_playing():
-				
+				#if hit is avalble then you can hit
 				if hit_up_avalable == true:
 					hit()
+				#but if he is on the floor then switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
+				#or if nothing else happens just switch to STATE.FALL
 				else:
 					switch_state(STATE.FALL)
 		
 		STATE.SLASH_DOWN:
 			#if not animated_sprite.is_playing():
-				
+				#if hit is avalable then you can hit
 				if hit_down_avalable == true:
 					hit()
+				#but if he is on the floor then switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
+				#or if nothing else happens just switch to STATE.FALL
 				else:
 					switch_state(STATE.FALL)
 				
+#this handles  the movement by
 func handle_movement(input_direction: = 0, horizontal_velocity = WALK_VELOCITY, step = WALK_VELOCITY) -> void:
+	#checking if input_direction is equal to 0 and if it is, set input direction the direction the input is going
+	 #and then you execute it with set_facing_direction() after that you actually turn the player by timesing velocity x by the 
+	#facing direction turning the plyer
 	if input_direction == 0:
 		input_direction = signf(Input.get_axis("move_left", "move_right"))
 	set_facing_direction(input_direction)
 	velocity.x = move_toward(velocity.x, input_direction * horizontal_velocity, step)
 
+#this obviously handles the sprint
 func handle_sprint(delta: float) -> void:
 	handle_movement(facing_direction, SPRINT_VELOCITY, SPRINT_ACCELERATION * delta)
 	is_sprinting= Input.is_action_pressed("sprint") and not is_on_wall()
@@ -686,4 +770,6 @@ func hit(enemy = null) -> void:
 			can_dash = true
 			double_jump_avalable = true
 			switch_state(STATE.DOUBLE_JUMP)
-	
+
+func die():
+	get_tree().change_scene_to_file("res://respawn_screen.tscn")
