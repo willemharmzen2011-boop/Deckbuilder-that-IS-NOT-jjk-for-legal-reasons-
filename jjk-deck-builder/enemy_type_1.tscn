@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://pwk1nyj7apku" path="res://enemy_type_1.gd" id="1_qf0cy"]
 [ext_resource type="Texture2D" uid="uid://drjdr18uniuuv" path="res://Sprites/gelatinas cube.png" id="2_qf0cy"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ht8i"]
-radius = 76.0
-height = 208.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qf0cy"]
+size = Vector2(144.43973, 160.4256)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qf0cy"]
 bg_color = Color(0.23392558, 0.2339254, 0.23392549, 1)
@@ -34,7 +33,8 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qf0cy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8b64"]
+size = Vector2(340, 208)
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=564001202 groups=["enemy"]]
 script = ExtResource("1_qf0cy")
@@ -47,7 +47,9 @@ texture = ExtResource("2_qf0cy")
 scale = Vector2(2.3262298, 1.3090181)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1187005944]
-shape = SubResource("CapsuleShape2D_2ht8i")
+position = Vector2(11.176884, 1.6940659e-21)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_qf0cy")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=144328986]
 anchors_preset = -1
@@ -67,6 +69,7 @@ fill_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=592550865]
-shape = SubResource("CapsuleShape2D_qf0cy")
+position = Vector2(25, 0)
+shape = SubResource("RectangleShape2D_q8b64")
 
 [connection signal="body_entered" from="Area2D" to="." method="take_damage"]

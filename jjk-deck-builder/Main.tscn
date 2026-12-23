@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cmlgxd80yr6wr" path="res://cursed_energy_bar.tscn" id="6_3dxm6"]
 
 [node name="Node2D" type="Node2D" unique_id=1179792890 groups=["combat", "main"]]
+position = Vector2(553, 523)
 script = ExtResource("1_lgr22")
 
 [node name="StaticBody2D" parent="." unique_id=564001202 instance=ExtResource("1_cm0pq")]
@@ -26,19 +27,20 @@ position = Vector2(-280, -201)
 scale = Vector2(0.546, 0.546)
 
 [node name="Control" parent="player" unique_id=1800007485 instance=ExtResource("4_fos0i")]
-offset_left = -313.18683
-offset_top = 227.10623
-offset_right = -313.18683
-offset_bottom = 227.10623
+offset_left = -239.92673
+offset_top = 225.27473
+offset_right = -239.92673
+offset_bottom = 225.27473
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=344641093]
-position = Vector2(0, -198)
+position = Vector2(2, -201)
 
-[node name="turn_manager" parent="." unique_id=1509573395 instance=ExtResource("5_3dxm6")]
-offset_left = 344.00003
-offset_top = -52.0
-offset_right = 4844.0
-offset_bottom = 2428.0
-scale = Vector2(0.045516748, 0.044381406)
+[node name="Container" type="Container" parent="." unique_id=441812045]
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="ProgressBar" parent="." unique_id=1217375915 instance=ExtResource("6_3dxm6")]
+[node name="ProgressBar" parent="Container" unique_id=1217375915 instance=ExtResource("6_3dxm6")]
+layout_mode = 2
+
+[node name="turn_manager" parent="Container" unique_id=1509573395 instance=ExtResource("5_3dxm6")]
+layout_mode = 2

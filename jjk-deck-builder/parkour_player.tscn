@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bnqkyldot01dy" path="res://Sprites/lil arxes - Copy.png" id="2_s2d55"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2d55"]
-radius = 51.0
-height = 186.0
+radius = 44.065346
+height = 174.95135
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qrfur"]
 radius = 34.858643
@@ -20,15 +20,12 @@ radius = 32.59066
 height = 77.30806
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=949946365]
-scale = Vector2(1.3193965, 1.3193965)
-collision_layer = 3
-collision_mask = 3
+safe_margin = 4.0
 script = ExtResource("1_s2d55")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=259431666]
 position = Vector2(0.7579223, -166.7429)
 rotation = 0.0008529947
-scale = Vector2(21.46533, 1.5158725)
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="." unique_id=250479481]
 unique_name_in_owner = true
@@ -53,8 +50,9 @@ target_position = Vector2(0, -97.01405)
 
 [node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1355082217]
 unique_name_in_owner = true
-position = Vector2(29.558968, -105.3512)
-target_position = Vector2(25.011435, 44.717415)
+position = Vector2(29.558968, -95.49821)
+target_position = Vector2(26.52728, 31.074814)
+collision_mask = 2
 
 [node name="WallSlideRayCast" type="RayCast2D" parent="." unique_id=1282580439]
 unique_name_in_owner = true
@@ -82,8 +80,8 @@ one_shot = true
 [node name="HitArea" type="Area2D" parent="." unique_id=455055978]
 unique_name_in_owner = true
 position = Vector2(0, -50.022873)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=386353908]
@@ -93,9 +91,9 @@ shape = SubResource("CapsuleShape2D_qrfur")
 
 [node name="HitDownArea" type="Area2D" parent="." unique_id=920399645]
 unique_name_in_owner = true
-position = Vector2(0, 29.55897)
-collision_layer = 2
-collision_mask = 2
+position = Vector2(0, 26.52728)
+collision_layer = 3
+collision_mask = 3
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitDownArea" unique_id=783699858]
@@ -104,9 +102,9 @@ shape = SubResource("CapsuleShape2D_op63i")
 
 [node name="HitUpArea" type="Area2D" parent="." unique_id=782489970]
 unique_name_in_owner = true
-position = Vector2(0, -50.02287)
-collision_layer = 2
-collision_mask = 2
+position = Vector2(-4.547534, -42.44365)
+collision_layer = 3
+collision_mask = 3
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitUpArea" unique_id=1837827309]

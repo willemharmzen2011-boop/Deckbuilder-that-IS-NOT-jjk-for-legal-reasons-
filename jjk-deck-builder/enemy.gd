@@ -16,6 +16,7 @@ const BASE_ENEMY_DAMAGE := 20.0
 const FALL_VELOCITY := 800.0
 const FALL_GRAVITY := 1400.0
 
+var target_player: Node2D = null
 var enemy_health = 100
 var active_state := STATE.FALL
 var double_jump_avalable := false
@@ -83,6 +84,14 @@ func set_facing_direction(direction: float) -> void:
 		facing_direction = signf(direction)
 		animated_sprite.flip_h = facing_direction < 0.0
 	
+
+func hit(player = null)-> void:
+	var victim = player if player != null else target_player
+	if victim != null and is_instance_valid(victim) and victim.has_method(player.take_damage):
+		victim.take_damage(self)
+		if target_player == victim:
+			target_player = null
+		
 
 func die():
 	if current_health < 0:

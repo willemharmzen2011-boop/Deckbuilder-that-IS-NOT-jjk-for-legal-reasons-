@@ -4,11 +4,11 @@ var cursed_strike_card_num = 0
 var is_setup_complete = false
 #card slot positions in order
 var slot_positions = [
-	Vector2(-200, 0),
-	Vector2(-110, 0),
-	Vector2(0, 0),
-	Vector2(110, 0),
-	Vector2(200, 0)
+	Vector2(374, 523),
+	Vector2(464, 523),
+	Vector2(574, 523),
+	Vector2(684, 523),
+	Vector2(774, 523)
 ]
 var draw_pile: Array[PackedScene] = []
 var discard_pile: Array[PackedScene] = []

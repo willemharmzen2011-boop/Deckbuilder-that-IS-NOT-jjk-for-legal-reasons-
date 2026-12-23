@@ -66,15 +66,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	
 	if Input.is_action_just_pressed("pause") and pause_screen_open == false:
-		var pause_instance = PAUSE_MENU.instantiate()
-		var ui_layer = get_tree().current_scene.get_node_or_null("UIContainer")
-		
-		pause_screen_open = true
-		add_child(pause_instance)
-		
+		var cam := get_viewport().get_camera_2d()
+		if cam:
+			var pause_instance := PAUSE_MENU.instantiate()
+			pause_screen_open = true
+			cam.add_child(pause_instance)
 		
 		 
-#func pause_menu_open():
+
 	
 func drain_heal(drain_card):
 	player_health += drain_card.drained_health

@@ -30,7 +30,7 @@ const JUMP_VELOCITY :=- 700.0
 const JUMP_DECELERATION := 1500.0
 const DOUBLE_JUMP_VELOCITY := -650.0
 const WING_FLOAT_GRAVITY := 200.0
-const WING_FLOAT_VELOCITY := 100.0
+const WING_FLOAT_VELOCITY := 110.0
 const WING_FLOAT_ACCELERATION := 700.0
 const LEDGE_JUMP_VELOCITY := -500.0
 const WALL_SLIDE_GRAVITY := 300.0
@@ -45,9 +45,9 @@ const SPRINT_VELOCITY := 500.0
 const SPRINT_ACCELERATION := 1800.0
 const BASE_PLAYER_DAMAGE := 30.0
 const BASE_MAX_PLAYER_HEALTH := 100.0
-const DOWN_HIT_BOUNCE_VELOCITY := -40.0
+const DOWN_HIT_BOUNCE_VELOCITY := -450.0
 const HIT_AREA_X := 75.0
-
+const SLASH_DURATION := 0.15
 #my player component tags
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
@@ -76,6 +76,7 @@ var current_player_damage = BASE_PLAYER_DAMAGE
 var hit_down_avalable = false
 var hit_up_avalable = false
 var hit_avalable
+var slash_timer := 0.0
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -241,19 +242,37 @@ func switch_state(to_state: STATE) -> void:
 		
 		# this is your primary attack for things strait infront of you
 		STATE.SLASH:
+			slash_timer = SLASH_DURATION
+			if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("slash"):
+				animated_sprite.play("slash")
 			#plays the slash animation and then turns the hit area on to detect
+			hit_enemies_this_swing.clear()
 			animated_sprite.play("slash")
 			hit_area.monitoring = true
+			hit_up_area.monitoring = false
+			hit_down_area.monitoring = false
 		#this is a branch of the basic attack where you hit up abouve you
 		STATE.SLASH_UP:
+			slash_timer = SLASH_DURATION
+			if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("up_slash"):
+				animated_sprite.play("up_slash")
 			#plays the upslash animation then turns on the hit up area
+			hit_enemies_this_swing.clear()
 			animated_sprite.play("up_slash")
 			hit_up_area.monitoring = true
+			hit_down_area.monitoring = false
+			hit_area.monitoring = false
 		#this is another branch of the basic attack where you hit beneath you
 		STATE.SLASH_DOWN:
+			slash_timer = SLASH_DURATION
+			if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("down_slash"):
+				animated_sprite.play("down_slash")
 			#plays the animated sprite and then activates the hit down area monitor
+			hit_enemies_this_swing.clear()
 			animated_sprite.play("down_slash")
 			hit_down_area.monitoring = true
+			hit_up_area.monitoring = false
+			hit_area.monitoring = false
 			
 
 
@@ -611,23 +630,22 @@ func process_state(delta:float) ->void:
 		
 		#this handles slashing and its transition
 		STATE.SLASH:
-			#if not animated_sprite.is_playing():
-				#if hit is avalable then you can hit
-				if hit_avalable == true:
-					hit()
-				#but if he is on the floor then switch to floor
+			velocity.x = move_toward(velocity.x, 0.0, WALK_VELOCITY * delta)
+			slash_timer -= delta
+			_apply_slash_hits(hit_area)
+			if slash_timer <= 0.0:
+				hit_area.monitoring = false
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
-				#or if nothing else in input just fall
 				else:
 					switch_state(STATE.FALL)
 		
 		# this handles the up slashing and its transitions
 		STATE.SLASH_UP:
-			#if not animated_sprite.is_playing():
-				#if hit is avalble then you can hit
-				if hit_up_avalable == true:
-					hit()
+			velocity.x = move_toward(velocity.x, 0.0, WALK_VELOCITY * delta)
+			slash_timer -= delta
+			_apply_slash_hits(hit_up_area)
+			if slash_timer <= 0.0:
 				#but if he is on the floor then switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
@@ -636,10 +654,11 @@ func process_state(delta:float) ->void:
 					switch_state(STATE.FALL)
 		
 		STATE.SLASH_DOWN:
-			#if not animated_sprite.is_playing():
-				#if hit is avalable then you can hit
-				if hit_down_avalable == true:
-					hit()
+			velocity.x = move_toward(velocity.x, 0.0, WALK_VELOCITY * delta)
+			slash_timer -= delta
+			_apply_slash_hits(hit_down_area)
+			if slash_timer <= 0.0:
+				hit_area.monitoring = false
 				#but if he is on the floor then switch to STATE.FLOOR
 				if is_on_floor():
 					switch_state(STATE.FLOOR)
@@ -743,6 +762,7 @@ func _on_hit_down_area_body_exited(body: Node2D) -> void:
 		hit_down_avalable = false
 		if target_enemy == body:
 			target_enemy = null
+			velocity.x = DOWN_HIT_BOUNCE_VELOCITY
 
 
 
@@ -759,17 +779,25 @@ func _on_hit_up_area_body_exited(body: Node2D) -> void:
 		if target_enemy == body:
 			target_enemy = null
 
-
-func hit(enemy = null) -> void:
+var hit_enemies_this_swing: Array[Node] = []
+func hit(enemy: Node = null) -> void:
 	var victim = enemy if enemy != null else target_enemy
-	if victim != null and is_instance_valid(victim) and victim.has_method("enemy_take_damage"):
+	if victim == null or not is_instance_valid(victim):
+		return
+	if victim in hit_enemies_this_swing:
+		return
+	if victim.has_method("enemy_take_damage"):
+		hit_enemies_this_swing.append(victim)
 		victim.enemy_take_damage(self)
-		if target_enemy == victim:
-			target_enemy = null
-		if active_state == STATE.SLASH_DOWN:
-			can_dash = true
-			double_jump_avalable = true
-			switch_state(STATE.DOUBLE_JUMP)
 
 func die():
 	get_tree().change_scene_to_file("res://respawn_screen.tscn")
+
+func take_damage():
+	pass
+
+func _apply_slash_hits(area:Area2D) -> void:
+	for body in area.get_overlapping_bodies():
+		if body != null and is_instance_valid(body) and body.is_in_group("enemy"):
+			hit(body)
+			

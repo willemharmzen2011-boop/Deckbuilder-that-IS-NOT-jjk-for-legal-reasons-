@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uncqggt3h0av"]
 
 [ext_resource type="Script" uid="uid://byuqre2c3xx7c" path="res://player_manager.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://12enh7xyxk6q" path="res://Sprites/smiling-business-man-in-suit-thumbs-up-pose-on-transparent-background-png.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bnqkyldot01dy" path="res://Sprites/lil arxes - Copy.png" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
 radius = 82.0
@@ -52,7 +52,6 @@ offset_bottom = -248.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705165862]
 
 [node name="SmilingBusinessManInSuitThumbsUpPoseOnTransparentBackgroundPng2" type="Sprite2D" parent="." unique_id=279574385]
-modulate = Color(0.08235294, 0.39607844, 1, 1)
 position = Vector2(0, -10)
 scale = Vector2(1.0972874, 1.0972874)
 texture = ExtResource("2_onrkg")
