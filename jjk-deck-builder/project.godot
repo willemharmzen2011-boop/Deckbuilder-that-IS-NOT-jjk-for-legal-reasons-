@@ -21,6 +21,7 @@ Player_manager="*uid://byuqre2c3xx7c"
 playerstate="*uid://bc2048vmxe3ql"
 card_manager="*uid://6ikmhu0p4bat"
 ui_manager="*uid://dbrtkgdvgrbkj"
+SaveManager="*uid://b2xxe85b2b6xi"
 
 [editor]
 
