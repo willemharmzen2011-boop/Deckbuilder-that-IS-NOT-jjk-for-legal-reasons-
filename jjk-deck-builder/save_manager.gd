@@ -17,6 +17,7 @@ func save_game(data: Dictionary) -> void:
 	save_file.store_line(string_data)
 	save_file.close()
 
+
 func load_game()-> Dictionary:
 	if FileAccess.file_exists(SAVE_FILE_1):
 		var save_file := FileAccess.open(SAVE_FILE_1, FileAccess.READ)
